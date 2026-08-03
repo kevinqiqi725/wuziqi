@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: wuziqi-p2p
+    runtime: python
+    plan: free
+    buildCommand: ""
+    startCommand: "python p2p_server.py"

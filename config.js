@@ -1,0 +1,1 @@
+window.GOMOKU_SIGNAL_SERVER = "";

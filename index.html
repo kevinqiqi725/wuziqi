@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>糯米五子棋 P2P</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero-card" aria-labelledby="game-title">
+        <div>
+          <p class="eyebrow">P2P 联机 · 可爱棋盘 · 无需账号</p>
+          <h1 id="game-title">糯米五子棋</h1>
+          <p class="hero-copy">创建房间号，和朋友用浏览器点对点下一局软乎乎的五子棋。</p>
+        </div>
+        <div class="mascot" aria-hidden="true">
+          <span class="mascot-face">●ᴗ●</span>
+        </div>
+      </section>
+
+      <section class="game-layout">
+        <aside class="panel control-panel" aria-label="游戏控制">
+          <div class="status-card">
+            <span class="status-label">当前状态</span>
+            <strong id="statusText">黑棋先手，点击棋盘开始。</strong>
+            <span id="roleText" class="role-pill">本地双人</span>
+          </div>
+
+          <div class="button-row">
+            <button id="localBtn" class="primary-btn" type="button">本地双人</button>
+            <button id="resetBtn" class="ghost-btn" type="button">重新开局</button>
+          </div>
+
+          <div class="score-grid" aria-label="对局信息">
+            <div>
+              <span>黑棋</span>
+              <strong id="blackInfo">先手</strong>
+            </div>
+            <div>
+              <span>白棋</span>
+              <strong id="whiteInfo">后手</strong>
+            </div>
+            <div>
+              <span>步数</span>
+              <strong id="moveCount">0</strong>
+            </div>
+          </div>
+
+          <section class="connect-card" aria-labelledby="connect-title">
+            <h2 id="connect-title">房间号联机</h2>
+            <p>房主创建 4 位房间号，朋友输入房间号即可自动连接。</p>
+            <div id="roomCodeBox" class="room-code-box" aria-live="polite">
+              <span>当前房间</span>
+              <strong id="roomCodeText">----</strong>
+            </div>
+            <div class="button-row">
+              <button id="createRoomBtn" class="primary-btn" type="button">创建房间</button>
+              <button id="copyRoomBtn" class="ghost-btn" type="button">复制房间链接</button>
+            </div>
+            <label for="roomInput">输入房间号</label>
+            <div class="join-row">
+              <input id="roomInput" class="room-input" inputmode="numeric" maxlength="4" placeholder="例如 5201" />
+              <button id="joinRoomBtn" class="primary-btn" type="button">加入房间</button>
+            </div>
+            <p id="connectionHint" class="hint">小提示：两端打开同一个局域网地址，房主创建房间后把 4 位房间号发给朋友。</p>
+          </section>
+        </aside>
+
+        <section class="board-card" aria-label="五子棋棋盘">
+          <div class="board-topbar">
+            <div>
+              <span class="mini-label">棋盘</span>
+              <strong id="turnText">黑棋回合</strong>
+            </div>
+            <span id="connectionBadge" class="connection-badge">未联机</span>
+          </div>
+          <div id="board" class="board" role="grid" aria-label="15 乘 15 五子棋棋盘"></div>
+        </section>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="./config.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
